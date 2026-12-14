@@ -1,0 +1,16 @@
+node_modules
+.next
+.env
+.env.local
+.env.*.local
+.agent-station.yaml
+.agent-station.yml
+.agent-station.json
+agent-station.yaml
+agent-station.yml
+.lean-ctx
+drizzle/meta
+*.log
+.DS_Store
+tsconfig.tsbuildinfo
+coverage

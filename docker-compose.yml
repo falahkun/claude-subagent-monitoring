@@ -1,0 +1,46 @@
+name: agent-station
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: agent-station-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: agent_station
+      POSTGRES_PASSWORD: agent_station
+      POSTGRES_DB: agent_station
+    ports:
+      - "5434:5432"
+    volumes:
+      - agent_station_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agent_station -d agent_station"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.120.0
+    container_name: agent-station-otel
+    restart: unless-stopped
+    profiles: ["observability"]
+    command: ["--config=/etc/otel/config.yaml"]
+    volumes:
+      - ./otel-collector.yaml:/etc/otel/config.yaml:ro
+    ports:
+      - "4317:4317"
+      - "4318:4318"
+      - "8889:8889"
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.65.0
+    container_name: agent-station-jaeger
+    restart: unless-stopped
+    profiles: ["observability"]
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports:
+      - "16686:16686"
+
+volumes:
+  agent_station_pgdata:

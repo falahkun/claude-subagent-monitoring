@@ -1,0 +1,128 @@
+{
+  "base": [
+    {
+      "src": "/sprites/cat/base-0.png",
+      "w": 284,
+      "h": 320
+    }
+  ],
+  "working": [
+    {
+      "src": "/sprites/cat/working-0.png",
+      "w": 187,
+      "h": 196
+    },
+    {
+      "src": "/sprites/cat/working-1.png",
+      "w": 187,
+      "h": 196
+    },
+    {
+      "src": "/sprites/cat/working-2.png",
+      "w": 187,
+      "h": 196
+    },
+    {
+      "src": "/sprites/cat/working-3.png",
+      "w": 187,
+      "h": 196
+    },
+    {
+      "src": "/sprites/cat/working-4.png",
+      "w": 187,
+      "h": 196
+    }
+  ],
+  "eating": [
+    {
+      "src": "/sprites/cat/eating-0.png",
+      "w": 173,
+      "h": 153
+    },
+    {
+      "src": "/sprites/cat/eating-1.png",
+      "w": 173,
+      "h": 153
+    },
+    {
+      "src": "/sprites/cat/eating-2.png",
+      "w": 173,
+      "h": 153
+    },
+    {
+      "src": "/sprites/cat/eating-3.png",
+      "w": 173,
+      "h": 153
+    }
+  ],
+  "idle": [
+    {
+      "src": "/sprites/cat/idle-0.png",
+      "w": 171,
+      "h": 172
+    },
+    {
+      "src": "/sprites/cat/idle-1.png",
+      "w": 171,
+      "h": 172
+    },
+    {
+      "src": "/sprites/cat/idle-2.png",
+      "w": 171,
+      "h": 172
+    },
+    {
+      "src": "/sprites/cat/idle-3.png",
+      "w": 171,
+      "h": 172
+    }
+  ],
+  "walking": [
+    {
+      "src": "/sprites/cat/walking-0.png",
+      "w": 154,
+      "h": 169
+    },
+    {
+      "src": "/sprites/cat/walking-1.png",
+      "w": 154,
+      "h": 169
+    },
+    {
+      "src": "/sprites/cat/walking-2.png",
+      "w": 154,
+      "h": 169
+    },
+    {
+      "src": "/sprites/cat/walking-3.png",
+      "w": 154,
+      "h": 169
+    },
+    {
+      "src": "/sprites/cat/walking-4.png",
+      "w": 154,
+      "h": 169
+    }
+  ],
+  "sleep": [
+    {
+      "src": "/sprites/cat/sleep-0.png",
+      "w": 179,
+      "h": 140
+    }
+  ],
+  "lovely": [
+    {
+      "src": "/sprites/cat/lovely-0.png",
+      "w": 152,
+      "h": 165
+    }
+  ],
+  "ideas": [
+    {
+      "src": "/sprites/cat/ideas-0.png",
+      "w": 148,
+      "h": 173
+    }
+  ]
+}

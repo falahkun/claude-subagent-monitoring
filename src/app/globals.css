@@ -1,0 +1,319 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink-950: #07090b;
+  --color-ink-900: #0b0e12;
+  --color-ink-800: #11151b;
+  --color-surface: #131820;
+  --color-surface-2: #19202a;
+  --color-surface-3: #202936;
+  --color-line: #2a3442;
+  --color-line-bright: #3a4658;
+  --color-fog: #e6ecf2;
+  --color-muted: #8c9aab;
+  --color-dim: #5d6a7a;
+  --color-lime: #c9f45c;
+  --color-lime-bright: #ddff85;
+  --color-cyan: #70e6ee;
+  --color-amber: #ffc46b;
+  --color-coral: #ff7f6e;
+  --color-violet: #b9a2ff;
+  --color-wood: #9a6237;
+  --color-wood-dark: #5a3721;
+
+  --font-pixel: "Press Start 2P", ui-monospace, monospace;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --shadow-pixel: 4px 4px 0 rgba(0, 0, 0, 0.6);
+  --shadow-pixel-sm: 2px 2px 0 rgba(0, 0, 0, 0.6);
+}
+
+* {
+  border-color: var(--color-line);
+}
+
+html {
+  color-scheme: dark;
+  background: var(--color-ink-950);
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(201, 244, 92, 0.07), transparent 60%),
+    radial-gradient(900px 500px at 0% 0%, rgba(112, 230, 238, 0.05), transparent 55%),
+    var(--color-ink-950);
+  color: var(--color-fog);
+  font-family: var(--font-mono);
+  font-feature-settings: "liga" 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-lime);
+  color: var(--color-ink-950);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink-950);
+}
+::-webkit-scrollbar-thumb {
+  border: 2px solid var(--color-ink-950);
+  background: var(--color-line);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-line-bright);
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+dialog::backdrop {
+  background: rgba(7, 9, 11, 0.82);
+  backdrop-filter: blur(4px);
+}
+
+.dialog-panel[open] {
+  animation: dialog-in 160ms steps(3, end);
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.pixel-corners {
+  clip-path: polygon(
+    0 6px,
+    6px 6px,
+    6px 0,
+    calc(100% - 6px) 0,
+    calc(100% - 6px) 6px,
+    100% 6px,
+    100% calc(100% - 6px),
+    calc(100% - 6px) calc(100% - 6px),
+    calc(100% - 6px) 100%,
+    6px 100%,
+    6px calc(100% - 6px),
+    0 calc(100% - 6px)
+  );
+}
+
+.panel {
+  border: 1px solid var(--color-line);
+  background: color-mix(in srgb, var(--color-surface) 94%, transparent);
+  box-shadow: var(--shadow-pixel-sm);
+}
+
+.panel-quiet {
+  border: 1px solid var(--color-line);
+  background: color-mix(in srgb, var(--color-surface) 72%, transparent);
+}
+
+.dot-grid {
+  background-image: radial-gradient(
+    rgba(140, 154, 171, 0.12) 1px,
+    transparent 1px
+  );
+  background-size: 14px 14px;
+}
+
+.hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.025) 0,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 6px
+  );
+}
+
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 3px,
+    rgba(0, 0, 0, 0.11) 3px,
+    rgba(0, 0, 0, 0.11) 4px
+  );
+  mix-blend-mode: multiply;
+  z-index: 60;
+}
+
+.vignette::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 45%,
+    rgba(0, 0, 0, 0.32) 100%
+  );
+  z-index: 55;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes steam {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.8);
+  }
+  30% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-18px) scale(1.2);
+  }
+}
+
+.animate-bob {
+  animation: bob 2.6s steps(2, end) infinite;
+}
+.animate-float {
+  animation: float 5s steps(4, end) infinite;
+}
+.animate-blink {
+  animation: blink 1.2s steps(2, end) infinite;
+}
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+.image-pixel {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Pixel office surfaces */
+.room-wall {
+  background:
+    linear-gradient(180deg, rgba(28, 36, 47, 0.96) 0%, rgba(19, 25, 33, 0.98) 100%),
+    var(--color-surface);
+}
+.room-wall::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 8px 8px;
+  pointer-events: none;
+}
+.room-floor {
+  background-color: #1b222c;
+  background-image:
+    linear-gradient(45deg, rgba(0, 0, 0, 0.22) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(0, 0, 0, 0.22) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(0, 0, 0, 0.22) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(0, 0, 0, 0.22) 75%);
+  background-size: 40px 40px;
+  background-position:
+    0 0,
+    0 20px,
+    20px -20px,
+    -20px 0;
+}
+
+.crt-panel {
+  background:
+    linear-gradient(180deg, rgba(201, 244, 92, 0.09), transparent 55%),
+    #0c1117;
+  box-shadow:
+    inset 0 0 0 2px #05070a,
+    inset 0 0 22px rgba(201, 244, 92, 0.08);
+}
+
+.desk {
+  background: linear-gradient(180deg, #b97a46 0 9px, #8b572f 9px 18px, #5c3720 18px 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.28),
+    0 6px 0 rgba(0, 0, 0, 0.35);
+}
+
+.desk::before,
+.desk::after {
+  content: "";
+  position: absolute;
+  bottom: -34px;
+  width: 12px;
+  height: 34px;
+  background: linear-gradient(90deg, #6b4125, #4a2c18);
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.18);
+}
+.desk::before {
+  left: 16px;
+}
+.desk::after {
+  right: 16px;
+}
+
+.pixel-outline {
+  box-shadow:
+    0 0 0 2px #05070a,
+    0 0 0 4px rgba(255, 255, 255, 0.04);
+}
